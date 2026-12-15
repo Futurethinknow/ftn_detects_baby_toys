@@ -1,0 +1,14 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+models/
+!src/ftn_detects_baby_toys/colour_check/models/
+outputs/
+logs/
+third_party/

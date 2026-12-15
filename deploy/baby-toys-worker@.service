@@ -1,0 +1,27 @@
+[Unit]
+Description=ftn_detects_baby_toys %i worker
+After=network-online.target
+Wants=network-online.target
+
+# %i is the mode: worker (GPU detection) or validate (color validation backfill).
+#   systemctl --user enable --now baby-toys-worker@worker.service baby-toys-worker@validate.service
+[Service]
+Type=simple
+WorkingDirectory=%h/ftn_detects_baby_toys
+EnvironmentFile=%h/.config/ftn-detects-baby-toys.env
+Environment=PYTHONUNBUFFERED=1
+Environment=TORCHDYNAMO_DISABLE=1
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=MALLOC_ARENA_MAX=2
+Environment=PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+ExecStart=%h/ftn_detects_baby_toys/.venv/bin/ftn_detects_baby_toys --mode %i --continuous --worker-name %H-baby-toys-%i
+Restart=on-failure
+RestartSec=60
+Nice=10
+MemoryMax=12G
+MemorySwapMax=0
+TimeoutStopSec=45
+
+[Install]
+WantedBy=default.target
